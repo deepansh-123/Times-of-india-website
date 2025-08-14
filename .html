@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News App - Dark Mode</title>
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --card-bg: #ffffff;
+            --border-color: #e0e0e0;
+            --accent-color: #aa1f24;
+            --secondary-text: #666666;
+            --header-bg: #ffffff;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --text-color: #e0e0e0;
+            --card-bg: #1a1a1a;
+            --border-color: #333333;
+            --accent-color: #d32f2f;
+            --secondary-text: #aaaaaa;
+            --header-bg: #1a1a1a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: var(--text-color);
+            min-height: 100vh;
+            padding-bottom: 60px;
+        }
+
+        .header {
+            position: sticky;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px 20px;
+            background-color: var(--header-bg);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 1.8rem;
+            color: #aa1f24;
+            margin-bottom: 10px;
+            text-align: center;
+            width: 100%;
+            font-family: Georgia, serif;
+        }
+
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-color);
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 0.9rem;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .toggle-icon {
+            width: 24px;
+            height: 24px;
+            background-color: var(--secondary-text);
+            border-radius: 50%;
+            position: relative;
+        }
+
+        .toggle-icon::before {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background-color: var(--card-bg);
+        }
+
+        [data-theme="dark"] .toggle-icon {
+            background-color: var(--accent-color);
+        }
+
+        .container {
+            padding: 20px;
+        }
+
+        .news-card {
+            background-color: var(--card-bg);
+            overflow: hidden;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+
+        .news-card:hover {
+            background-color: var(--bg-color);
+        }
+
+        .news-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .news-content {
+            padding: 15px;
+        }
+
+        .news-category {
+            display: inline-block;
+            padding: 4px 10px;
+            background-color: var(--accent-color);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .news-title {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            line-height: 1.4;
+            font-family: Georgia, serif;
+            color: var(--accent-color);
+        }
+
+        [data-theme="dark"] .news-title {
+            color: #ff6e6e;
+        }
+
+        .news-excerpt {
+            color: var(--secondary-text);
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .news-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--secondary-text);
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: var(--text-color);
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                max-width: 600px;
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <span style="color:#aa1f24">Times</span>
+            <span style="color:#555">of</span>
+            <span style="color:#aa1f24">India</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:15px;">
+            <button class="theme-toggle" aria-label="Toggle dark mode">
+                <span class="toggle-icon"></span>
+                <span class="toggle-text">Dark Mode</span>
+            </button>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="news-card">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/712ce90c-a668-421d-85bf-e5af1d51db74.png" alt="Breaking news headline showing global climate summit conference with delegates from different countries" class="news-image">
+            <div class="news-content">
+                <span class="news-category">Politics</span>
+                <h2 class="news-title">Global Climate Summit Reaches Historic Agreement on Carbon Emissions</h2>
+                <p class="news-excerpt">World leaders have agreed to unprecedented measures to combat climate change, with binding targets set for all major economies.</p>
+                <div class="news-meta">
+                    <span>2 hours ago</span>
+                    <span>By Jane Smith</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/22c8260e-7c5a-4354-bc2b-244ecb640c53.png" alt="Scientists wearing lab coats examining advanced technology in a futuristic research facility" class="news-image">
+            <div class="news-content">
+                <span class="news-category">Technology</span>
+                <h2 class="news-title">Breakthrough in Quantum Computing Announced</h2>
+                <p class="news-excerpt">Researchers have achieved quantum supremacy with a new processor that solves complex problems in seconds rather than years.</p>
+                <div class="news-meta">
+                    <span>5 hours ago</span>
+                    <span>By Michael Chen</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ffcffe5e-0693-4dd8-9476-1c35635905d2.png" alt="Athlete crossing finish line in dramatic moment at international sports competition" class="news-image">
+            <div class="news-content">
+                <span class="news-category">Sports</span>
+                <h2 class="news-title">World Records Fall at International Athletics Championship</h2>
+                <p class="news-excerpt">Three world records were broken yesterday in an astonishing display of athletic performance at the global competition.</p>
+                <div class="news-meta">
+                    <span>Yesterday</span>
+                    <span>By David Williams</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <img src="optimisedImage-S0007114521003202_figAb.png" alt="Doctors examining medical scans in modern hospital setting" class="news-image">
+            <div class="news-content">
+                <span class="news-category">Health</span>
+                <h2 class="news-title">New Study Reveals Benefits of Mediterranean Diet for Longevity</h2>
+                <p class="news-excerpt">Groundbreaking research confirms significant health improvements for those following Mediterranean eating patterns.</p>
+                <div class="news-meta">
+                    <span>Yesterday</span>
+                    <span>By Sarah Johnson</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/6844f18d-b47b-4c79-9392-139d17185530.png" alt="Financial charts and graphs showing positive market trends" class="news-image">
+            <div class="news-content">
+                <span class="news-category">Finance</span>
+                <h2 class="news-title">Stock Markets Reach All-Time High Amid Economic Recovery</h2>
+                <p class="news-excerpt">Global markets surged today as economic indicators show stronger than expected recovery from recent slowdown.</p>
+                <div class="news-meta">
+                    <span>3 hours ago</span>
+                    <span>By Robert Tanaka</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <img src="Netflix_UI_for_Web.png" alt="Movie premiere red carpet event with famous actors" class="news-image">
+            <div class="news-content">
+                <span class="news-category">Entertainment</span>
+                <h2 class="news-title">Major Streaming Service Announces Record-Breaking Series Launch</h2>
+                <p class="news-excerpt">The highly anticipated fantasy series debuted to unprecedented viewership numbers across all platforms.</p>
+                <div class="news-meta">
+                    <span>Today</span>
+                    <span>By Emma Wilson</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="loading">
+        Loading more stories...
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Theme toggle functionality
+            const themeToggle = document.querySelector('.theme-toggle');
+            const toggleText = document.querySelector('.toggle-text');
+            const body = document.body;
+            
+            // Check for saved theme preference or use preferred color scheme
+            const savedTheme = localStorage.getItem('theme') || 
+                              (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            
+            if (savedTheme === 'dark') {
+                body.setAttribute('data-theme', 'dark');
+                toggleText.textContent = 'Light Mode';
+            }
+            
+            themeToggle.addEventListener('click', () => {
+                if (body.getAttribute('data-theme') === 'dark') {
+                    body.removeAttribute('data-theme');
+                    toggleText.textContent = 'Dark Mode';
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    body.setAttribute('data-theme', 'dark');
+                    toggleText.textContent = 'Light Mode';
+                    localStorage.setItem('theme', 'dark');
+                }
+            });
+
+            // Simulate loading more news when scrolling (mobile-friendly)
+            window.addEventListener('scroll', function() {
+                const loading = document.querySelector('.loading');
+                const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
+                
+                if (scrollTop + clientHeight >= scrollHeight - 100) {
+                    loading.style.display = 'block';
+                    setTimeout(() => {
+                        loading.style.display = 'none';
+                        // Simulate loading 2 more news items
+                        const container = document.querySelector('.container');
+                        container.innerHTML += `
+                            <div class="news-card">
+                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/85e8f037-3b38-4dd3-b11b-fb92f145405c.png" alt="Scientists in lab conducting experiments" class="news-image">
+                                <div class="news-content">
+                                    <span class="news-category">Science</span>
+                                    <h2 class="news-title">NASA Announces Discovery of Earth-Like Planet in Nearby Star System</h2>
+                                    <p class="news-excerpt">The newly discovered exoplanet shows promising conditions that could potentially support life.</p>
+                                    <div class="news-meta">
+                                        <span>Just in</span>
+                                        <span>By Mark Thompson</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="news-card">
+                                <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ee77d5c3-5145-4fe9-8729-f2b0923627cb.png" alt="Tech executives discussing in boardroom" class="news-image">
+                                <div class="news-content">
+                                    <span class="news-category">Business</span>
+                                    <h2 class="news-title">Tech Giant Unveils Revolutionary AI Assistant Capabilities</h2>
+                                    <p class="news-excerpt">The new AI system demonstrates unprecedented understanding and natural conversation abilities.</p>
+                                    <div class="news-meta">
+                                        <span>1 hour ago</span>
+                                        <span>By Lisa Zhang</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    }, 1500);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
